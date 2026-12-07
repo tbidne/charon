@@ -64,7 +64,7 @@ makeFieldLabelsNoPrefix ''LoggingConfig
 -- | Data for file logging.
 data LogFile = MkLogFile
   { -- | File handle.
-    handle :: Handle,
+    handle :: HandleW,
     -- | Level in which to log.
     logLevel :: LogLevel
   }

@@ -60,7 +60,7 @@ instance
           let bs = NS.logStrToBs formatted
           hPut handle bs
     where
-      handleAndLevel :: Getter LogFile (Handle, LogLevel)
+      handleAndLevel :: Getter LogFile (HandleW, LogLevel)
       handleAndLevel =
         to (\lf -> bimap (view #handle) (view #logLevel) (lf, lf))
 

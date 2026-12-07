@@ -155,6 +155,12 @@ import Effects.FileSystem.FileWriter as X
     encodeUtf8,
     writeFileUtf8,
   )
+import Effects.FileSystem.Handle as X
+  ( HandleIO,
+    HandleM,
+    HandleMode (HandleModeWrite),
+    HandleW,
+  )
 import Effects.FileSystem.HandleWriter as X
   ( MonadHandleWriter
       ( hClose,
@@ -312,7 +318,6 @@ import PathSize.Utils as X (MonadPosixFilesC)
 import System.Exit as X (ExitCode (ExitFailure, ExitSuccess))
 import System.IO as X
   ( FilePath,
-    Handle,
     IO,
     IOMode (AppendMode),
   )

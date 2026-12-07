@@ -117,7 +117,7 @@ withLogHandle ::
     MonadTerminal m
   ) =>
   FileSizeMode ->
-  (Handle -> m a) ->
+  (HandleW -> m a) ->
   m a
 withLogHandle sizeMode onHandle = do
   xdgState <- getXdgState charonPath
@@ -127,7 +127,7 @@ withLogHandle sizeMode onHandle = do
 
   handleLogSize logPath sizeMode
 
-  withBinaryFile logPath AppendMode onHandle
+  withBinaryFile logPath True onHandle
 
 handleLogSize ::
   ( HasCallStack,

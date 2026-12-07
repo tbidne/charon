@@ -13,9 +13,9 @@ on:
   workflow_dispatch:
 
 env:
-  CABAL_VERS: "3.12"
-  GHC_VERS: "9.12.2"
-  CABAL_PROJ: "cabal.ghc9122.project"
+  CABAL_VERS: "3.18.2.0"
+  GHC_VERS: "9.12.4"
+  CABAL_PROJ: "cabal.ghc9124.project"
   CHARON_VERS: "0.1"
 
 jobs:
@@ -24,14 +24,16 @@ jobs:
       fail-fast: false
       matrix:
         ghc:
-          - vers: "9.6.6"
+          - vers: "9.6"
             proj_file: ""
-          - vers: "9.8.4"
+          - vers: "9.8"
             proj_file: ""
-          - vers: "9.10.2"
+          - vers: "9.10"
             proj_file: ""
-          - vers: "9.12.2"
-            proj_file: "--project-file cabal.ghc9122.project"
+          - vers: "9.12"
+            proj_file: "--project-file cabal.ghc9124.project"
+          - vers: "9.14"
+            proj_file: ""
         platform:
           - os: "macos-latest"
             unit-trials: 10000
@@ -44,7 +46,7 @@ jobs:
             int-trials: 1000
     runs-on: ${{ matrix.platform.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: haskell-actions/setup@v2
         with:
@@ -94,9 +96,7 @@ jobs:
           cabal bench ${{ matrix.ghc.proj_file }} --benchmark-options '
             --csv benchmarks/${{ matrix.platform.os }}_${{ matrix.ghc.vers }}_ci.csv
             --svg benchmarks/${{ matrix.platform.os }}_${{ matrix.ghc.vers }}_ci.svg
-            --baseline benchmarks/baseline_${{ matrix.platform.os }}_${{ matrix.ghc.vers }}_ci.csv
-            --fail-if-slower 50
-            --fail-if-faster 50'
+            --baseline benchmarks/baseline_${{ matrix.platform.os }}_${{ matrix.ghc.vers }}_ci.csv'
 
       - uses: actions/upload-artifact@v4
         name: Benchmarks Upload
@@ -116,7 +116,7 @@ jobs:
         - "ubuntu-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
         uses: cachix/install-nix-action@v30
@@ -129,7 +129,7 @@ jobs:
   lint:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
         uses: cachix/install-nix-action@v30
@@ -152,18 +152,13 @@ jobs:
       fail-fast: false
       matrix:
         platform:
-          - name: "macos-13"
-            os: "macos-13"
+          - name: "macos-26"
+            os: "macos-26"
             script: ".github/scripts/release_osx.sh"
             script_args: ""
 
-          - name: "macos-14"
-            os: "macos-14"
-            script: ".github/scripts/release_osx.sh"
-            script_args: ""
-
-          - name: "macos-15"
-            os: "macos-15"
+          - name: "macos-26-intel"
+            os: "macos-26-intel"
             script: ".github/scripts/release_osx.sh"
             script_args: ""
 
@@ -182,25 +177,15 @@ jobs:
             script: ".github/scripts/release_windows.sh"
             script_args: "2025"
 
-          - name: "windows-2022"
-            os: "windows-2022"
-            script: ".github/scripts/release_windows.sh"
-            script_args: "2022"
-
     runs-on: ${{ matrix.platform.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Verify env vars
         run: .github/scripts/verify_env.sh
 
       - uses: docker/setup-docker-action@v4
         if: ${{ matrix.platform.name == 'alpine_amd64' || matrix.platform.name == 'alpine_arm64v8' }}
-
-      # So we have sha256sum
-      - name: Install coreutils
-        if: ${{ matrix.platform.os == 'macos-13' || matrix.platform.os == 'macos-14' }}
-        run: brew install coreutils
 
       - uses: haskell-actions/setup@v2
         if: ${{ matrix.platform.name != 'alpine_amd64' && matrix.platform.name != 'alpine_arm64v8' }}

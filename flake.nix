@@ -101,25 +101,11 @@
       perSystem =
         { pkgs, ... }:
         let
-          ghc-version = "ghc9122";
+          ghc-version = "ghc9125";
           compiler = pkgs.haskell.packages."${ghc-version}".override {
             overrides =
               final: prev:
               {
-                # These are flaky.
-                auto-update = hlib.dontCheck prev.auto-update;
-                unicode-data = hlib.dontCheck prev.unicode-data;
-
-                Cabal-syntax_3_10_3_0 = hlib.doJailbreak prev.Cabal-syntax_3_10_3_0;
-                haskeline = prev.haskeline_0_8_4_0;
-
-                # TODO: Remove optparse override and jailbreaks once former
-                # is the default.
-                fourmolu = hlib.doJailbreak prev.fourmolu;
-                hspec-golden = hlib.doJailbreak prev.hspec-golden;
-                ormolu = hlib.doJailbreak prev.ormolu;
-                optparse-applicative = prev.optparse-applicative_0_19_0_0;
-                stylish-haskell = hlib.doJailbreak prev.stylish-haskell;
               }
               // nix-hs-utils.mkLibs inputs final [
                 "algebra-simple"
