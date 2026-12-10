@@ -36,7 +36,10 @@ import Charon.Runner.Phase
   )
 import Data.Bytes (FloatingFormatter (MkFloatingFormatter))
 import Data.Bytes qualified as Bytes
-import Effects.FileSystem.HandleWriter (MonadHandleWriter (withBinaryFile))
+import Effects.FileSystem.HandleWriter
+  ( MonadHandleWriter (withBinaryFile),
+    WriteStyle (WriteStyleAppend),
+  )
 import Effects.FileSystem.PathWriter (MonadPathWriter (removeFile))
 
 -- | Concrete environment type that can be used for running Charon
@@ -127,7 +130,7 @@ withLogHandle sizeMode onHandle = do
 
   handleLogSize logPath sizeMode
 
-  withBinaryFile logPath True onHandle
+  withBinaryFile logPath WriteStyleAppend onHandle
 
 handleLogSize ::
   ( HasCallStack,

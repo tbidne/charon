@@ -48,7 +48,7 @@ if !os(windows)
     source-repository-package
         type: git
         location: https://github.com/tbidne/monad-effects.git
-        tag: 440ed4caab35eb0522444bbdf67ff24ce482a533
+        tag: 43a8a750688d334c45edeee9dd685764c9e5d82e
         subdir:
             lib/effects-async
             lib/effects-optparse
@@ -66,7 +66,7 @@ else
     source-repository-package
         type: git
         location: https://github.com/tbidne/monad-effects.git
-        tag: 440ed4caab35eb0522444bbdf67ff24ce482a533
+        tag: 43a8a750688d334c45edeee9dd685764c9e5d82e
         subdir:
             lib/effects-async
             lib/effects-optparse
